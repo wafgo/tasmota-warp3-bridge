@@ -1,0 +1,19 @@
+[Unit]
+Description=WARP3 MQTT Bridge
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/root/warp3-bridge
+ExecStart=/usr/bin/python3 /home/root/warp3-bridge/wbridge.py
+Restart=always
+RestartSec=5
+User=root
+
+# optional aber sinnvoll
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
